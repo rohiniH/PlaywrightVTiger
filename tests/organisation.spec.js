@@ -19,7 +19,7 @@ test('create organisation',async({page})=>{
     //await page.locator('//a[text()="Sign Out"]').click();   
 
 
-//Reading data from json
+////Reading data from json
 
 
 //     await page.goto(organisation.url);
@@ -38,6 +38,7 @@ test('create organisation',async({page})=>{
 // await expect(page.locator('//span[@id="dtlview_Organization Name"]')).toHaveText(orgName);
 //     await page.locator('//img[contains(@src,"user.PNG")]').hover();
 //     await page.locator('//a[text()="Sign Out"]').click();  
+//added comments
 const orgName=getOrgName(organisation.organisationValue);
 const loginPage=new LoginPage(page);
 const homePage=new HomePage(page);
@@ -52,8 +53,6 @@ await homepage.gotToOrganisations();
 await orgPage.createOrganisation(orgName);
 const header = await orgPage.validateOrganisation(orgName);
 await expect(header).toHaveText(orgName);
-await homepage.logout();
-
-     
+await homepage.logout();    
 
 })
